@@ -15,14 +15,25 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-          $this->call([
+        $this->call([
             servicesseeder::class,
         ]);
 
+        $this->call([
+            ReservationSeeder::class,
+        ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            voitureseeder::class,
+        ]);
+
+
+        $this->call([
+            UserSeeder::class,
+        ]);
+
+        $this->call([
+            avisSeeder::class,
         ]);
     }
 }

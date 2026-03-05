@@ -7,9 +7,11 @@ use App\Models\User;
 use App\Models\voiture;
 use App\Models\services;
 use App\Models\facture;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Reservation extends Model
 {
+    use HasFactory;
     protected $fillable = [
         'date_reservation',
         'heure_reservation',
@@ -23,10 +25,9 @@ class Reservation extends Model
         return $this->belongsTo(User::class);
     }
 
-  
-    public function services()
+    public function service()
     {
-        return $this->belongsTo(Service::class);
+        return $this->belongsTo(Service::class); 
     }
 
     public function facture()
